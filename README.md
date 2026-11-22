@@ -23,6 +23,30 @@ The verifier runs without images or model weights. It checks eight row-ordered s
 
 Scores are mean mAP in percentage points across data-partition seeds 7, 17, 27, 37 and 47. Each gain subtracts the corresponding random control. The last two columns give the random method a larger sketch. The separate reference tables contain the matched widths and uncertainty. [Fixed dimension](results/same_dimension.csv) · [Matched uplink](results/uplink.csv) · [Matched deployment](results/s2_prompt_aligned.csv) · [Per-seed observations](results/paired_by_seed.csv)
 
+### Reproduce the NUS-WIDE Worst gain in Table 6
+
+The [NUS-WIDE TC21 per-seed results](results/nuswide_tc21_metrics_by_seed.csv) contain one row per seed and method under the revised, prompt-aligned protocol. The columns `scene0` through `scene3` give evaluation-scene mAP on a 0–100 scale. For each seed, take the minimum of the four scene scores separately for FedSCORE-T (`task`) and Random-64 (`random`). Subtract the Random-64 minimum from the FedSCORE-T minimum, then average the five paired differences before rounding.
+
+Run this Python snippet from the repository root. It uses only the standard library.
+
+```python
+import csv
+from statistics import mean
+
+seeds = (7, 17, 27, 37, 47)
+scenes = ("scene0", "scene1", "scene2", "scene3")
+worst = {}
+with open("results/nuswide_tc21_metrics_by_seed.csv", encoding="utf-8", newline="") as source:
+    for row in csv.DictReader(source):
+        key = (int(row["seed"]), row["method"])
+        worst[key] = min(float(row[scene]) for scene in scenes)
+
+gains = [worst[seed, "task"] - worst[seed, "random"] for seed in seeds]
+print(f"{mean(gains):+.3f} mAP points")
+```
+
+The mean worst-scene scores are 62.440882 for FedSCORE-T and 53.008135 for Random-64. The unrounded paired gain is 9.432746795, which prints as `+9.433 mAP points`.
+
 ## Build the data and rerun a comparison
 
 The data guide lists download sources, split sizes, label order, checked hashes, extraction commands and the NUS-WIDE prompt correction. Obtain the benchmark images and checkpoint from their respective providers. [Data preparation](DATA.md)
