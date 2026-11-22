@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# The paper records SHA-256 over the exact CSV bytes, including line endings.
+manifests/*.csv -text whitespace=cr-at-eol

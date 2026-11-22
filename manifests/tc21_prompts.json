@@ -1,0 +1,128 @@
+{
+  "verified_training_rows": 193734,
+  "cached_names": [
+    "animal",
+    "clouds",
+    "buildings",
+    "grass",
+    "water",
+    "person",
+    "sky",
+    "road",
+    "window",
+    "plants",
+    "lake",
+    "ocean",
+    "mountain",
+    "vehicle",
+    "snow",
+    "food",
+    "sunset",
+    "beach",
+    "rocks",
+    "reflection",
+    "airport"
+  ],
+  "exact_matches": [
+    [
+      "sky"
+    ],
+    [
+      "clouds"
+    ],
+    [
+      "person"
+    ],
+    [
+      "water"
+    ],
+    [
+      "animal"
+    ],
+    [
+      "grass"
+    ],
+    [
+      "buildings"
+    ],
+    [
+      "window"
+    ],
+    [
+      "plants"
+    ],
+    [
+      "lake"
+    ],
+    [
+      "ocean"
+    ],
+    [
+      "road"
+    ],
+    [
+      "flowers"
+    ],
+    [
+      "sunset"
+    ],
+    [
+      "reflection"
+    ],
+    [
+      "rocks"
+    ],
+    [
+      "vehicle"
+    ],
+    [
+      "snow"
+    ],
+    [
+      "tree"
+    ],
+    [
+      "beach"
+    ],
+    [
+      "mountain"
+    ]
+  ],
+  "corrected_names": [
+    "sky",
+    "clouds",
+    "person",
+    "water",
+    "animal",
+    "grass",
+    "buildings",
+    "window",
+    "plants",
+    "lake",
+    "ocean",
+    "road",
+    "flowers",
+    "sunset",
+    "reflection",
+    "rocks",
+    "vehicle",
+    "snow",
+    "tree",
+    "beach",
+    "mountain"
+  ],
+  "missing_prompts": [
+    "flowers",
+    "tree"
+  ],
+  "templates": [
+    "a photo of a {}.",
+    "a photo of the {}.",
+    "a blurry photo of a {}.",
+    "a close-up photo of a {}."
+  ],
+  "train_max_cached_error": 3.4332275390625e-05,
+  "eval_max_cached_error": 2.47955322265625e-05,
+  "corrected_zero_shot": 59.07387534948529,
+  "misaligned_cache_map": 16.135535432983446
+}

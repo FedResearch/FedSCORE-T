@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fedscore-t"
+version = "0.1.0"
+description = "Task-aware communication-bounded covariance sketches for federated frozen-VLM multi-label learning"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "scikit-learn>=1.3",
+  "scipy>=1.10",
+  "torch>=2.1",
+  "threadpoolctl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+features = ["open_clip_torch>=3.2", "pillow>=10"]
+
+[tool.setuptools.packages.find]
+include = ["fedh_bcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
