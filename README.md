@@ -73,6 +73,17 @@ With the reference caches, `100 * results.fedscore` is approximately **88.785** 
 
 The allocation and ridge implementation is in [sketch.py](fedh_bcp/sketch.py). Scene fitting uses centrally cached training features. Seeded within-scene assignment creates eight clients, each observing three of four scenes. A holdout from each non-singleton client–scene cell supplies training-only calibration. The selected model is refitted on observed training data and scored on the evaluation partition. The reported **Worst** score takes the minimum evaluation-cluster mAP separately for each method and seed, then averages across seeds. [Partitioning](fedh_bcp/regime.py) · [Metrics](fedh_bcp/metrics.py)
 
+### Appendix A.7 computation times
+
+The benchmark times the client and server operations on synthetic float64 matrices sized to match the four seed-7 RN50 partitions. The inference batch contains 1,000 cached image features. Feature extraction, scene clustering and calibration are outside the timed region. [Timing script](scripts/timing_benchmark.py) · [Measurements used in the appendix](results/timing_results.json)
+
+From the repository root, run the following in a POSIX shell. The script writes the new measurements to `outputs/timing/timing_results.json`. Each operation has one warm-up followed by 21 timed repetitions, except for the Full Fed3R server solve, which uses seven. The reported values are medians in milliseconds.
+
+```sh
+mkdir -p outputs/timing
+(cd outputs/timing && OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 REPS=21 python ../../scripts/timing_benchmark.py)
+```
+
 ### Communication accounting
 
 S1 counts final statistics uplink and projection delivery. S2 adds the inference heads, routing parameters and score standardization. S3 also estimates federated clustering, fit-stage statistics, calibration and refit messages. The training runs use centralized offline scene construction and calibration. S3 models a deployment that performs these operations across clients. Counts assume dense float32 payloads, preinstalled encoder weights, and a reliable transport. Unicast charges one copy per client, while broadcast charges one shared copy. The ledger lists the message, direction and byte count under each scenario. [Accounting code](scripts/comnet_traffic.py) · [Payload ledger](results/payload_ledger.csv)
