@@ -23,7 +23,7 @@ The verifier runs without images or model weights. It checks eight row-ordered s
 
 Scores are mean mAP in percentage points across data-partition seeds 7, 17, 27, 37 and 47. Each gain subtracts the corresponding random control. The last two columns give the random method a larger sketch. The separate reference tables contain the matched widths and uncertainty. [Fixed dimension](results/same_dimension.csv) · [Matched uplink](results/uplink.csv) · [Matched deployment](results/s2_prompt_aligned.csv) · [Per-seed observations](results/paired_by_seed.csv)
 
-### Reproduce the NUS-WIDE cluster gains in Table 11
+### Reproduce the NUS-WIDE Diff. of minima in Table 11
 
 For each NUS-WIDE TC21 seed, `scene0` through `scene3` give mAP on a 0–100 scale for the same four evaluation clusters for FedSCORE-T (`task`) and Random-64 (`random`). Table 11 averages each of the following quantities across the five seeds. [Per-seed cluster scores](results/nuswide_tc21_metrics_by_seed.csv)
 
@@ -88,6 +88,8 @@ With the reference caches, `100 * results.fedscore` is approximately **88.785** 
 | ViT-B/32 transfer on VOC2012 and COCO2017 | Use `--model ViT-B-32` and that model's checkpoint during extraction. Place the four caches under `outputs/backbone_vitb32/features/` with suffix `_vitb32.npz`, then run `python scripts/run_fedscore_vitb32.py`. |
 
 The allocation and ridge implementation is in [sketch.py](fedh_bcp/sketch.py). Scene fitting uses centrally cached training features. Seeded within-scene assignment creates eight clients, each observing three of four scenes. A holdout from each non-singleton client–scene cell supplies training-only calibration. The selected model is refitted on observed training data and scored on the evaluation partition. [Partitioning](fedh_bcp/regime.py) · [Metrics](fedh_bcp/metrics.py)
+
+The reported **Diff. of minima** for NUS-WIDE in Table 11 is +9.433 mAP points. Across the five seeds, the lowest cluster mAP averages 62.441 for FedSCORE-T and 53.008 for Random-64.
 
 ### Appendix A.7 computation times
 
